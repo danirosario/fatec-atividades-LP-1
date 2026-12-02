@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class CifraTurma395_A
+public class CifraTurma359_A
 {	
 	public static void main (String[] args) 
 	{

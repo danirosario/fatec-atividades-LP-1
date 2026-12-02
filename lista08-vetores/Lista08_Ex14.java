@@ -2,68 +2,75 @@
 
 import java.util.Scanner;
 
-public class Lista08_Ex11 
+public class Lista08_Ex14
 {
-	public static void main (String[] args) 
-	{
-		Scanner leia = new Scanner ( System.in );
-		
-		int n = 0, m = 0, tamanho = 7, maior = 0, menor = 0;
-		
-		n = (int)(Math.random() * tamanho) + 1;
-		m = (int)(Math.random() * tamanho) + 1;
-		
-		System.out.println("Tamanho de A: " + n);
-		System.out.println("Tamanho de B: " + m);
-		System.out.println("Tamanho de C: " + (n + m) );
-		
-		int[] a = new int[n];
-		int[] b = new int[m];
-		int[] c = new int[n + m];
-		
-		System.out.print("\nVetor A: ");
-		
-		for ( int i = 0 ; i < a.length ; i++ ) 
-		{
-			a[i] = (int)(Math.random() * tamanho * 2) + 10;
-			System.out.print( a[i] + " ");
-		}
-		
-		System.out.println();
-		
-		System.out.print("Vetor B: ");
-		
-		for ( int i = 0 ; i < b.length ; i++ ) 
-		{
-			b[i] = (int)(Math.random() * tamanho * 2) + 10;
-			System.out.print( b[i] + " ");
-		}
-		
-		System.out.println();
-		
-		
-		for ( int i = 0, tA = 0, tB = 0 ; i < c.length ;     ) 
-		{
-			if ( tA < a.length ) 
-			{
-				c[i++] = a[tA++];
-			}
-			
-			if ( tB < b.length ) 
-			{
-				c[i++] = b[tB++];
-			}
-		}
-		
-		System.out.print("Vetor C: ");
-		
-		for ( int i = 0 ; i < c.length ; i++ ) 
-		{
-			System.out.print( c[i] + " ");
-		}
-		
-		System.out.println();
-	}
+    public static void main(String[] args)
+    {
+        Scanner scan = new Scanner(System.in);
+
+        int[] s = new int[10];
+        int[] t = new int[15];
+        int[] u = new int[s.length + t.length];
+
+        System.out.println("\nLeitura do vetor S (10 elementos):");
+
+        for (int i = 0; i < s.length; i++)
+        {
+            System.out.print("S[" + i + "]: ");
+            s[i] = scan.nextInt();
+        }
+
+        System.out.print("\nVetor S: ");
+
+        for (int i = 0; i < s.length; i++)
+        {
+            System.out.print(s[i] + " ");
+        }
+        System.out.println();
+
+        System.out.println("\nLeitura do vetor T (15 elementos):");
+
+        for (int i = 0; i < t.length; i++)
+        {
+            System.out.print("T[" + i + "]: ");
+            t[i] = scan.nextInt();
+        }
+
+        System.out.print("\nVetor T: ");
+
+        for (int i = 0; i < t.length; i++)
+        {
+            System.out.print(t[i] + " ");
+        }
+        System.out.println();
+
+        int posS = 0;
+        int posT = 0;
+        int posU = 0;
+
+        while (posU < u.length)
+        {
+            if (posS < s.length)
+            {
+                u[posU] = s[posS];
+                posU++;
+                posS++;
+            }
+
+            if (posT < t.length)
+            {
+                u[posU] = t[posT];
+                posU++;
+                posT++;
+            }
+        }
+
+        System.out.print("\nVetor U: ");
+
+        for (int i = 0; i < u.length; i++)
+        {
+            System.out.print(u[i] + " ");
+        }
+        System.out.println();
+    }
 }
-
-
